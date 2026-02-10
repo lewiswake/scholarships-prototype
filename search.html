@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Search Scholarships - University of St Andrews</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <meta name="theme-color" content="#00539b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2300539b%22/><path d=%22M20 20 L80 80 M80 20 L20 80%22 stroke=%22white%22 stroke-width=%2215%22/></svg>"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="container header-inner">
+        <div class="logo">
+          <a href="index.html">University of St Andrews</a>
+        </div>
+        <nav class="breadcrumb">Study > Scholarships > Search Tool</nav>
+      </div>
+    </header>
+
+    <div class="progress-header">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <div class="app-container">
+      <div id="liveCounter" class="live-counter">
+        <span id="matchCount" class="count-badge">0</span>
+        <span id="matchText">Loading scholarships...</span>
+      </div>
+
+      <div id="step-1" class="step active">
+        <span class="step-label">Step 1 of 5</span>
+        <h1>Let's start. Who are you?</h1>
+        <p class="subtitle">
+          Select your current applicant status to ensure we find the right
+          funding opportunities for you.
+        </p>
+
+        <div class="options-grid">
+          <div
+            class="option-card"
+            onclick="selectOption('status', 'Prospective', this)"
+          >
+            <div class="check-circle"></div>
+            <div class="option-text">
+              <strong>Prospective Student</strong
+              ><span>I'm applying to start soon</span>
+            </div>
+          </div>
+          <div
+            class="option-card"
+            onclick="selectOption('status', 'Current', this)"
+          >
+            <div class="check-circle"></div>
+            <div class="option-text">
+              <strong>Current Student</strong><span>I'm already enrolled</span>
+            </div>
+          </div>
+        </div>
+        <div class="nav-footer">
+          <div style="width: 10px"></div>
+          <button class="btn btn-primary" onclick="nextStep(2)">Next</button>
+        </div>
+      </div>
+
+      <div id="step-2" class="step">
+        <span class="step-label">Step 2 of 5</span>
+        <h1>When and what are you studying?</h1>
+        <p class="subtitle">
+          These details help us filter out awards that don't match your degree
+          type.
+        </p>
+
+        <label class="section-title">Year of Entry</label>
+        <div class="options-grid grid-2">
+          <div class="option-card" onclick="selectOption('year', '2025', this)">
+            <div class="check-circle"></div>
+            <strong>2025/26</strong>
+          </div>
+          <div class="option-card" onclick="selectOption('year', '2026', this)">
+            <div class="check-circle"></div>
+            <strong>2026/27</strong>
+          </div>
+        </div>
+
+        <label class="section-title">Study Level</label>
+        <div class="options-grid">
+          <div
+            class="option-card"
+            onclick="selectOption('level', 'Undergraduate', this)"
+          >
+            <div class="check-circle"></div>
+            <strong>Undergraduate</strong>
+          </div>
+          <div
+            class="option-card"
+            onclick="selectOption('level', 'Postgraduate', this)"
+          >
+            <div class="check-circle"></div>
+            <strong>Postgraduate (Masters/PhD)</strong>
+          </div>
+        </div>
+        <div class="nav-footer">
+          <button class="btn btn-text" onclick="prevStep(1)">Back</button
+          ><button class="btn btn-primary" onclick="nextStep(3)">Next</button>
+        </div>
+      </div>
+
+      <div id="step-3" class="step">
+        <span class="step-label">Step 3 of 5</span>
+        <h1>What is your subject?</h1>
+        <p class="subtitle">
+          Search for your specific school or department (e.g., 'History').
+        </p>
+
+        <div class="search-wrapper">
+          <input
+            type="text"
+            class="search-input"
+            id="subjectInput"
+            placeholder="Type to search..."
+            onkeyup="filterDropdown('subjectList', this.value)"
+            onfocus="showDropdown('subjectList')"
+          />
+          <div id="subjectList" class="results-dropdown"></div>
+        </div>
+        <div id="subjectDisplay" class="selection-display">
+          Selected: <span></span>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-text" onclick="prevStep(2)">Back</button
+          ><button class="btn btn-primary" onclick="nextStep(4)">Next</button>
+        </div>
+      </div>
+
+      <div id="step-4" class="step">
+        <span class="step-label">Step 4 of 5</span>
+        <h1>How will you study?</h1>
+        <p class="subtitle">
+          Most scholarships are specific to full-time or part-time status.
+        </p>
+
+        <div class="options-grid">
+          <div
+            class="option-card"
+            onclick="selectOption('mode', 'Full Time', this)"
+          >
+            <div class="check-circle"></div>
+            <strong>Full Time</strong>
+          </div>
+          <div
+            class="option-card"
+            onclick="selectOption('mode', 'Part Time', this)"
+          >
+            <div class="check-circle"></div>
+            <strong>Part Time</strong>
+          </div>
+        </div>
+        <div class="nav-footer">
+          <button class="btn btn-text" onclick="prevStep(3)">Back</button
+          ><button class="btn btn-primary" onclick="nextStep(5)">Next</button>
+        </div>
+      </div>
+
+      <div id="step-5" class="step">
+        <span class="step-label">Step 5 of 5</span>
+        <h1>Where do you live?</h1>
+        <p class="subtitle">
+          We use this to determine your fee status (Home vs. International).
+        </p>
+
+        <div class="search-wrapper">
+          <input
+            type="text"
+            class="search-input"
+            id="countryInput"
+            placeholder="Type country (e.g. Scotland, USA)..."
+            onkeyup="filterDropdown('countryList', this.value)"
+            onfocus="showDropdown('countryList')"
+          />
+          <div id="countryList" class="results-dropdown"></div>
+        </div>
+        <div id="countryDisplay" class="selection-display">
+          Selected: <span></span>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-text" onclick="prevStep(4)">Back</button
+          ><button class="btn btn-primary" onclick="showFinalResults()">
+            View Matches
+          </button>
+        </div>
+      </div>
+
+      <div id="step-results" class="step">
+        <span class="step-label">Results</span>
+        <h1>Your Funding Options</h1>
+        <p class="subtitle" id="resultSubtitle">Based on your selections.</p>
+        <div id="resultsContainer"></div>
+        <div style="text-align: center; margin-top: 40px">
+          <button class="btn btn-text" onclick="location.reload()">
+            Start Over
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="detailView" class="detail-view">
+      <button class="detail-close" onclick="closeDetails()">✕ Close</button>
+      <div class="detail-container">
+        <div id="detailContent"></div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <span class="logo">University of St Andrews</span>
+        <p>
+          © 2026 The University of St Andrews is a charity registered in
+          Scotland, No: SC013532
+        </p>
+        <div class="footer-links">
+          <a href="#">Accessibility Statement</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Cookie Preferences</a>
+          <a href="#">Website Help</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
